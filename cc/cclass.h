@@ -22,7 +22,7 @@ typedef struct {
 
 void Person_constructor(Person* p);
 void Person_destructor(Person* p);
-void Person_move(Person* src, Person* dst);
-void Person_copy(Person* src, Person* dst);
+void Person_movestructor(Person* src, Person* dst);
+void Person_copystructor(Person* src, Person* dst);
 
 #endif

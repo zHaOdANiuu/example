@@ -11,7 +11,7 @@ reg add "HKLM\SOFTWARE\Microsoft\Clipboard" ^
 /t REG_DWORD /d 1 /f
 #+end_src
 
-** 删除文件显示有其它文件打开
+** 删除文件显示有其它文件打开 abc
 
 - WIN + r 输入 *resmon*
   - 选择 *CPU* 选项卡 并点击关联句柄
@@ -45,13 +45,14 @@ gpedit.msc -> 计算机配置 -> 管理模板 -> Windows 组件 -> Windows 更�
 * emacs 疑难杂症
 ** 编译flag
 
-#+begin_src sh
+   #+begin_src sh
 ../configure --prefix=/usr/local \
              --with-mps \
              --without-sound \
              --without-pop \
              --without-compress-install \
-             --with-gnutls --without-dbus
+             --with-native-compilation=no \
+             --with-gnutls
 #+end_src
 
 * msys2 疑难杂症
@@ -90,3 +91,7 @@ git update-index --no-assume-unchanged --stdin
 ** 遇到文件冲突了怎么解决
 
 - 如果要保留本地修改使用 =git checkout --ours example.txt=
+
+* 常用网站
+
+- [[https://tuneonmusic.com/][mid歌曲播放]]
