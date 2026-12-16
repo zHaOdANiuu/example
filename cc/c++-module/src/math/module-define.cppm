@@ -1,3 +1,3 @@
-__MODULE_DEFINE__;
+export module math;
 
 export int add(int a, int b);

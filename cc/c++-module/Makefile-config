@@ -1,0 +1,27 @@
+DEBUG := 1
+
+LIBS     :=
+INCLUDES :=
+IMPORTS  :=
+
+CC  := clang
+CXX := clang++
+
+CXXFLAGS := -std=c++23 \
+            $(if $(filter 1,$(DEBUG)),-D_DEBUG -O0 -g1,-O2) \
+            -Wall -Wextra -Wpedantic -Werror \
+            -fno-rtti \
+            -ftemplate-backtrace-limit=1
+
+LD      := lld
+LDFLAGS := -fuse-ld=$(LD)
+
+export LIBS
+export INCLUDES
+export IMPORTS
+export CC
+export CFLAGS
+export CXX
+export CXXFLAGS
+export LD
+export LDFLAGS

@@ -1,0 +1,39 @@
+include Makefile-config
+include $(subdir)/Makefile
+
+CXX-BMI-EXT := .pcm
+ifeq ($(CXX-IMPORT-STD),1)
+sys-header-dir = $(shell $(CXX) -E -Wp,-v -x c++ - < /dev/null 2>&1 | \
+                   awk '/#include/{flag=1;next} flag{gsub(/\r/,"");print;exit}')
+
+CXX-STD-MODULE = $(sys-header-dir)/bits/std.cc
+
+CXX-BMI-STD := $(buildir)/$(subdir)/std$(CXX-BMI-EXT)
+endif
+
+cc-obj  = $(CC) $(CFLAGS) -c -o $@ $<
+cxx-obj = $(CXX) $(CXXFLAGS) -c -o $@ $<
+cxx-bmi = $(CXX) $(CXXFLAGS) -x c++-module --precompile -o $@ $<
+
+OBJS     := $(addprefix $(buildir)/$(subdir)/,$(OBJS))
+BMIS     := $(addsuffix /module-define$(CXX-BMI-EXT),$(addprefix $(buildir)/$(subdir)/,$(IMPORTS)))
+IMPORTS  := $(addprefix -fprebuilt-module-path=$(buildir)/$(subdir)/,$(IMPORTS))
+INCLUDES := $(addprefix -I$(subdir)/,$(INCLUDES))
+CXXFLAGS += $(strip $(IMPORTS) $(INCLUDES))
+
+all: $(TARGET)
+
+$(TARGET): $(CXX-BMI-STD) $(BMIS) $(OBJS)
+	$(CXX) $(LDFLAGS) $(OBJS) $(LIBS) -o $@
+
+$(CXX-BMI-STD):
+	$(CXX) $(CXXFLAGS) -Wno-reserved-module-identifier -x c++-module --precompile -o $@ $(CXX-STD-MODULE)
+
+$(buildir)/$(subdir)/%.o: $(subdir)/%.cpp
+	$(cxx-obj)
+
+$(buildir)/$(subdir)/%.o: $(subdir)/%.c
+	$(cc-obj)
+
+$(BMIS): $(buildir)/$(subdir)/%/module-define$(CXX-BMI-EXT): $(subdir)/%/module-define.cppm
+	$(cxx-bmi)

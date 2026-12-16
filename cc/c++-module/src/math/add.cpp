@@ -1,4 +1,4 @@
-__MODULE_IMPLEMENT__;
+module math;
 
 int add(int a, int b) {
   return a + b;
