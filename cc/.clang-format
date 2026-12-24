@@ -1,0 +1,43 @@
+ColumnLimit: 79
+# ContinuationIndentWidth: 2
+ConstructorInitializerIndentWidth: 2
+MaxEmptyLinesToKeep: 2
+KeepFormFeed: true
+KeepEmptyLinesAtTheStartOfBlocks: false
+
+IndentWidth: 2
+IndentPPDirectives: None
+IndentCaseLabels: true
+IndentCaseBlocks: false
+
+SortIncludes: false
+ReflowComments: false
+FixNamespaceComments: false
+BinPackArguments: true
+BinPackParameters: false
+PointerAlignment: Left
+NamespaceIndentation: All
+Cpp11BracedListStyle: false
+LambdaBodyIndentation: Signature
+
+AllowAllArgumentsOnNextLine: false
+AllowAllParametersOfDeclarationOnNextLine: false
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLambdasOnASingleLine: Inline
+AlignOperands: Align
+AlignEscapedNewlines: Left
+AlignConsecutiveAssignments: true
+AlignConsecutiveDeclarations: true
+BreakTemplateDeclarations: Yes
+BreakBeforeTernaryOperators: true
+BreakBeforeBinaryOperators: NonAssignment
+BreakAfterOpenBracketFunction: true
+BreakBeforeCloseBracketFunction: true
+BreakAfterOpenBracketIf: false
+BreakBeforeCloseBracketIf: false
+BreakAfterOpenBracketLoop: false
+BreakBeforeCloseBracketLoop: false
+
+BreakBinaryOperations:
+  Default: RespectPrecedence

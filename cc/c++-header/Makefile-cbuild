@@ -1,0 +1,75 @@
+# ==============================
+# Cbuild V 1.0.0
+# ==============================
+include $(subdir)/Makefile
+next-subdirs := $(IMPORTS) $(INCLUDES)
+
+
+
+# ==============================
+# Utils
+# ==============================
+CXX-BMI-EXT := .pcm
+ifeq ($(CXX-IMPORT-STD),1)
+sys-header-dir = $(shell $(CXX) -E -Wp,-v -x c++ - < /dev/null 2>&1 | \
+                   awk '/#include/{flag=1;next} flag{gsub(/\r/,"");print;exit}')
+
+CXX-STD-MODULE = $(sys-header-dir)/bits/std.cc
+
+CXX-BMI-STD := $(buildir)/std$(CXX-BMI-EXT)
+endif
+
+
+
+# ==============================
+# Compiler output
+# ==============================
+ifneq ($(CXX-MODULES),)
+ifeq ($(TARGET),)
+BMI := $(buildir)/$(subdir)/module-define$(CXX-BMI-EXT)
+endif
+IMPORTS := -fprebuilt-module-path=$(buildir) \
+           -fprebuilt-module-path=$(buildir)/$(subdir) \
+           $(addprefix -fprebuilt-module-path=,$(addprefix $(buildir)/$(subdir)/,$(IMPORTS)))
+endif
+
+OBJS     := $(addprefix $(buildir)/$(subdir)/,$(OBJS))
+INCLUDES := $(addprefix -I$(subdir)/,$(INCLUDES))
+
+CXX-EXTRA-FLAGS := $(strip $(IMPORTS) $(INCLUDES))
+
+
+
+# ==============================
+# Rules
+# ==============================
+cc-obj  = $(CC) $(CFLAGS) -c -o $@ $<
+cxx-obj = $(CXX) $(CXXFLAGS) $(CXX-EXTRA-FLAGS) -c -o $@ $<
+cxx-bmi = $(CXX) $(CXXFLAGS) $(CXX-EXTRA-FLAGS) -x c++-module --precompile -o $@ $<
+
+.PHONY: all
+all: $(CXX-BMI-STD) $(next-subdirs) $(BMI) $(OBJS) $(TARGET)
+
+$(next-subdirs):
+	$(Q)$(MAKE) -f Makefile-cbuild subdir=$(subdir)/$@ buildir=$(buildir)
+
+$(TARGET):
+	$(CXX) $(LDFLAGS) $(OBJS) $(LIBS) -o $@
+
+$(buildir)/$(subdir)/%.o: $(subdir)/%.c
+	$(cc-obj)
+
+$(buildir)/$(subdir)/%.o: $(subdir)/%.cpp
+	$(cxx-obj)
+
+$(BMI): $(subdir)/module-define.cppm
+	$(cxx-bmi)
+
+$(CXX-BMI-STD): $(CXX-STD-MODULE)
+	$(CXX) $(CXXFLAGS) -Wno-reserved-module-identifier -x c++-module --precompile -o $@ $<
+
+compile_commands.json:
+	$@
+
+clang-tidy:
+	clang-tidy --experimental-custom-checks $1

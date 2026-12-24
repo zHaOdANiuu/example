@@ -1,0 +1,15 @@
+DEBUG ?= 1
+
+CC  := clang
+CXX := clang++
+LD  := lld
+
+CXXFLAGS := -std=c++23 \
+            $(if $(filter 1,$(DEBUG)),-D_DEBUG -O0 -g1,-O2) \
+            -Wall -Wextra -Wpedantic -Werror \
+            -fno-rtti \
+            -ftemplate-backtrace-limit=1
+
+LDFLAGS := -fuse-ld=$(LD)
+
+export CC CXX LD CXXFLAGS LDFLAGS

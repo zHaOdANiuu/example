@@ -2,7 +2,6 @@ TARGET := main
 
 CXX-IMPORT-STD := 1
 
-IMPORTS += math
-OBJS    += math/add.o
+IMPORTS := math hello
 
-OBJS += main.o
+OBJS := main.o

@@ -4,14 +4,11 @@ MAKEFLAGS += -rR --no-print-directory
 buildir := build
 subdirs := src
 
-.PHONY: all $(subdirs)
+.PHONY: all
 all: $(subdirs)
 
-$(subdirs): | $(build)
+$(subdirs): $(buildir)
 	$(Q)$(MAKE) -f Makefile-cbuild subdir=$@ buildir=$(buildir)
 
-$(build):
+$(buildir):
 	@mkdir -p $@
-
-export-compile-commands:
-	$@
